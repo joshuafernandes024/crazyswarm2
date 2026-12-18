@@ -2,12 +2,15 @@
 fileversion: 3
 
 robots:
-  cf231:
+  CF3:
     enabled: true
-    uri: radio://0/80/2M/E7E7E7E7E7
-    initial_position: [0.0, 0.0, 0.0]
+    uri: radio://0/80/2M/E7E7E7E703
+    initial_position: [0.0, 0.5, 0.0]
     type: cf21  # see robot_types
-    # firmware_params:
+    firmware_params:
+      colorLedBot:
+        brightCorr: 1
+        wrgb8888: 65280 #Green
     #   kalman:
     #     pNAcc_xy: 1.0 # default 0.5
     # firmware_logging:
@@ -18,12 +21,15 @@ robots:
     #       vars: ["acc.x", "acc.y"]
     # reference_frame: "odom_cf231" # use a custom reference frame if no global coordinate system is available
 
-  cf5:
-    enabled: false
-    uri: radio://0/80/2M/E7E7E7E705
+  CF1:
+    enabled: true
+    uri: radio://0/80/2M/E7E7E7E701
     initial_position: [0.0, -0.5, 0.0]
     type: cf21  # see robot_types
-    # firmware_params:
+    firmware_params:
+      colorLedBot:
+        brightCorr: 1
+        wrgb8888: 8900331 #Sky Blue                                #16711680 Red
     #   kalman:
     #     pNAcc_xy: 1.0 # default 0.5
     #firmware_logging:
@@ -33,18 +39,34 @@ robots:
     #      vars: ["acc.x", "acc.y", "acc.z"]
     # reference_frame: "odom_cf5" 
 
+  CF4:
+    enabled: true
+    uri: radio://0/80/2M/E7E7E7E704
+    initial_position: [0.5, 0.0, 0.0]
+    type: cf21  # see robot_types
+    firmware_params:
+      colorLedBot:
+        brightCorr: 1
+        wrgb8888: 4278190080 #White                          #16776960 Yellow
+    # firmware_params:
+    #   kalman:
+    #     pNAcc_xy: 1.0 # default 0.5
+    #firmware_logging:
+    #  custom_topics:
+    #    topic_name3: 
+    #      frequency: 1
+    #      vars: ["acc.x", "acc.y", "acc.z"]
+    # reference_frame: "odom_cf4"
+
 # Definition of the various robot types
 robot_types:
   cf21:
     motion_capture:
-      tracking: "librigidbodytracker" # one of "vendor", "librigidbodytracker"
-      # only if enabled; see motion_capture.yaml
-      marker: default_single_marker
-      dynamics: default
+      tracking: "vendor"
     big_quad: false
     battery:
-      voltage_warning: 3.8  # V
-      voltage_critical: 3.7 # V
+      voltage_warning: 3.8
+      voltage_critical: 3.7
     # firmware_params:
     #   kalman:
     #     pNAcc_xy: 1.0 # default 0.5
@@ -105,11 +127,16 @@ all:
   # firmware parameters for all drones (use robot_types/type_name to set per type, or
   # robots/drone_name to set per drone)
   firmware_params:
+    # colAv:
+    #   enable: 1
     commander:
       enHighLevel: 1
     stabilizer:
       estimator: 2 # 1: complementary, 2: kalman
       controller: 2 # 1: PID, 2: mellinger
+    # colorLedBot:
+    #   brightCorr: 1
+    #   wrgb8888: 0
     # ring:
     #   effect: 16 # 6: double spinner, 7: solid color, 16: packetRate
     #   solidBlue: 255 # if set to solid color

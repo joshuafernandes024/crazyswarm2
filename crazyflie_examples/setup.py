@@ -46,7 +46,16 @@ setup(
             'infinite_flight = crazyflie_examples.infinite_flight:main',
             'arming = crazyflie_examples.arming:main',
             'vel_mux = crazyflie_examples.vel_mux:main',
-            'simple_mapper_multiranger = crazyflie_examples.simple_mapper_multiranger:main'
+            'simple_mapper_multiranger = crazyflie_examples.simple_mapper_multiranger:main',
+            'circle = crazyflie_examples.circle:main',
+            'tree = crazyflie_examples.tree:main',
+            'helix = crazyflie_examples.helix:main',
+            'bhelix = crazyflie_examples.bhelix:main',
+            'xTester = crazyflie_examples.xTester:main',
+            'yTester = crazyflie_examples.yTester:main',
+            'zTester = crazyflie_examples.zTester:main',
+            'flightAnalyzer = crazyflie_examples.flightAnalyzer:main',
+            'planet = crazyflie_examples.planet:main'
         ],
     },
 )
